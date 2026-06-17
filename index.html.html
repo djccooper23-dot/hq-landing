@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQ Personal Operating System · DC Marketing & Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Archivo:wght@300;400;500;600&family=Archivo+Narrow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --ink:#0c0c0c;
+ --off:#f6f3ee;
+ --cream:#faf8f3;
+ --mid:#7a7670;
+ --light:#c8c4bc;
+ --rule:#e4e0d8;
+ --green:#1c6b42;
+ --green-pale:#edf5f0;
+ --gold:#c9a84c;
+ --display:'Playfair Display',serif;
+ --body:'Archivo',sans-serif;
+ --narrow:'Archivo Narrow',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);overflow-x:hidden;font-size:16px;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:rgba(246,243,238,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.nav-logo{font-family:var(--narrow);font-size:13px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{font-family:var(--narrow);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink)!important;color:var(--off)!important;padding:9px 22px;font-size:12px!important;letter-spacing:0.06em}
+.nav-cta:hover{background:var(--green)!important;color:white!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 48px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero-bg{position:absolute;inset:0;background:var(--cream);z-index:0}
+.hero-bg::after{content:'HQ';position:absolute;right:-2%;bottom:-8%;font-family:var(--display);font-size:clamp(280px,35vw,520px);font-weight:900;color:rgba(12,12,12,0.04);line-height:1;pointer-events:none;user-select:none}
+.hero-inner{position:relative;z-index:1;max-width:900px}
+.hero-eyebrow{font-family:var(--narrow);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--green)}
+.hero-title{font-family:var(--display);font-size:clamp(52px,7vw,96px);font-weight:900;line-height:1.0;letter-spacing:-0.02em;color:var(--ink);margin-bottom:40px}
+.hero-title em{font-style:italic;color:var(--green)}
+.hero-quote{font-family:var(--display);font-size:clamp(18px,2.4vw,26px);font-weight:700;font-style:italic;line-height:1.5;color:var(--ink);max-width:780px;margin-bottom:48px;padding-left:28px;border-left:3px solid var(--gold)}
+.hero-sub{font-size:16px;font-weight:300;color:var(--mid);max-width:520px;line-height:1.75;margin-bottom:48px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--ink);color:var(--off);padding:15px 36px;font-family:var(--narrow);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s}
+.btn-primary:hover{background:var(--green)}
+.btn-ghost{color:var(--mid);font-family:var(--narrow);font-size:13px;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:8px;transition:color 0.2s}
+.btn-ghost:hover{color:var(--ink)}
+.btn-ghost::after{content:'→'}
+.hero-scroll{position:absolute;bottom:40px;right:48px;font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);display:flex;align-items:center;gap:8px}
+.hero-scroll::after{content:'↓'}
+
+/* PROBLEM */
+.problem{padding:120px 48px;background:var(--ink);color:var(--off);position:relative;overflow:hidden}
+.problem::before{content:'6';position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(300px,40vw,560px);font-weight:900;color:rgba(255,255,255,0.03);line-height:1;pointer-events:none}
+.problem-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.problem-label{font-family:var(--narrow);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px}
+.problem-title{font-family:var(--display);font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:48px;max-width:800px}
+.problem-title span{font-style:italic;color:rgba(255,255,255,0.4)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06)}
+.problem-card{background:var(--ink);padding:40px 36px}
+.problem-card:hover{background:#111}
+.problem-num{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.2);margin-bottom:16px}
+.problem-card-title{font-family:var(--display);font-size:24px;font-weight:700;color:var(--off);margin-bottom:12px;line-height:1.2}
+.problem-card-body{font-size:14px;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.7}
+.problem-cost{margin-top:60px;padding-top:60px;border-top:1px solid rgba(255,255,255,0.08);display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px}
+.cost-item-num{font-family:var(--display);font-size:clamp(48px,5vw,72px);font-weight:900;color:rgba(255,255,255,0.12);line-height:1;margin-bottom:12px}
+.cost-item-label{font-size:15px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.6}
+.cost-item-label strong{color:var(--off);font-weight:500;display:block;margin-bottom:4px}
+
+/* SOLUTION */
+.solution{padding:120px 48px;background:var(--cream)}
+.solution-inner{max-width:1100px;margin:0 auto}
+.solution-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.solution-label{font-family:var(--narrow);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.solution-title{font-family:var(--display);font-size:clamp(40px,4.5vw,64px);font-weight:900;line-height:1.05;letter-spacing:-0.02em}
+.solution-title em{font-style:italic}
+.solution-body{font-size:17px;font-weight:300;color:var(--mid);line-height:1.75}
+.solution-body strong{color:var(--ink);font-weight:500}
+
+/* CHOICE */
+.choice-section{margin-top:0;border-top:1px solid var(--rule)}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule)}
+.choice-card{padding:56px 48px;border-right:1px solid var(--rule)}
+.choice-card:last-child{border-right:none}
+.choice-tag{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);margin-bottom:20px}
+.choice-title{font-family:var(--display);font-size:36px;font-weight:900;line-height:1.1;margin-bottom:16px}
+.choice-subtitle{font-size:15px;font-weight:500;color:var(--green);margin-bottom:16px}
+.choice-body{font-size:14px;font-weight:300;color:var(--mid);line-height:1.7;margin-bottom:24px}
+.choice-list{list-style:none}
+.choice-item{font-size:13px;font-weight:300;color:var(--mid);padding:8px 0;border-bottom:1px solid var(--rule);display:flex;gap:10px;line-height:1.5}
+.choice-item:last-child{border-bottom:none}
+.choice-item::before{content:'✓';font-family:var(--narrow);font-size:11px;color:var(--green);flex-shrink:0;margin-top:1px}
+.choice-or{background:var(--ink);color:var(--off);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule)}
+.choice-or-title{font-family:var(--display);font-size:22px;font-style:italic;color:rgba(255,255,255,0.5)}
+.choice-or-body{font-size:14px;font-weight:300;color:rgba(255,255,255,0.35);max-width:500px;line-height:1.6}
+
+/* WHO */
+.who{padding:120px 48px;background:white;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.who-inner{max-width:1100px;margin:0 auto}
+.who-header{margin-bottom:64px}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.who-card{background:white;padding:40px 32px;transition:background 0.2s}
+.who-card:hover{background:var(--cream)}
+.who-icon{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;color:var(--green);text-transform:uppercase;margin-bottom:20px}
+.who-name{font-family:var(--display);font-size:26px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.who-body{font-size:14px;font-weight:300;color:var(--mid);line-height:1.6;margin-bottom:20px}
+.who-pains{padding-top:16px;border-top:1px solid var(--rule)}
+.who-pain-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);margin-bottom:10px}
+.who-pain{font-size:12px;color:var(--mid);font-weight:300;padding:5px 0;border-bottom:1px dashed var(--rule);display:flex;gap:8px}
+.who-pain:last-child{border-bottom:none}
+
+/* FEATURES */
+.features{padding:120px 48px;background:var(--cream)}
+.features-inner{max-width:1100px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.feat-card{background:var(--cream);padding:32px 24px;transition:background 0.2s}
+.feat-card:hover{background:white}
+.feat-num{font-family:var(--narrow);font-size:10px;letter-spacing:0.1em;color:var(--light);margin-bottom:16px}
+.feat-title{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:10px;line-height:1.2}
+.feat-body{font-size:13px;font-weight:300;color:var(--mid);line-height:1.6}
+.feat-tag{display:inline-block;margin-top:14px;font-family:var(--narrow);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);background:var(--green-pale);padding:4px 8px}
+
+/* INTELLIGENCE SECTION - NEW */
+.intelligence{padding:120px 48px;background:var(--ink);color:var(--off);border-top:1px solid rgba(255,255,255,0.06)}
+.intelligence-inner{max-width:1100px;margin:0 auto}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px}
+.intel-left{}
+.intel-briefing{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:32px;margin-bottom:24px}
+.intel-briefing-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px}
+.intel-briefing-date{font-family:var(--narrow);font-size:11px;color:rgba(255,255,255,0.2);margin-bottom:16px}
+.intel-section{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.intel-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.intel-section-label{font-family:var(--narrow);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#4ade80;margin-bottom:6px}
+.intel-section-text{font-size:13px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.6}
+.intel-section-text strong{color:rgba(255,255,255,0.9);font-weight:500}
+.intel-right{}
+.intel-right-title{font-family:var(--display);font-size:clamp(32px,3.5vw,48px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px}
+.intel-right-body{font-size:16px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.75;margin-bottom:32px}
+.intel-points{list-style:none}
+.intel-point{font-size:14px;font-weight:300;color:rgba(255,255,255,0.4);padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:12px;line-height:1.5}
+.intel-point:last-child{border-bottom:none}
+.intel-point::before{content:'//';font-family:var(--narrow);font-size:10px;color:#4ade80;flex-shrink:0;margin-top:2px}
+
+/* TRAINING SECTION - NEW */
+.training-section{padding:120px 48px;background:white;border-top:1px solid var(--rule)}
+.training-inner{max-width:1100px;margin:0 auto}
+.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;margin-top:64px}
+.training-feature{padding:28px;border:1px solid var(--rule);margin-bottom:16px;transition:border-color 0.2s}
+.training-feature:hover{border-color:var(--green)}
+.training-feature-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--green);margin-bottom:8px}
+.training-feature-title{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:8px;line-height:1.2}
+.training-feature-body{font-size:13px;font-weight:300;color:var(--mid);line-height:1.6}
+
+/* GUARANTEES SECTION - NEW */
+.guarantees{padding:120px 48px;background:var(--cream);border-top:1px solid var(--rule)}
+.guarantees-inner{max-width:1100px;margin:0 auto}
+.guarantee-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.guarantee-card{background:var(--cream);padding:40px 36px;transition:background 0.2s}
+.guarantee-card:hover{background:white}
+.guarantee-num{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;color:var(--green);margin-bottom:16px}
+.guarantee-title{font-family:var(--display);font-size:24px;font-weight:700;margin-bottom:12px;line-height:1.2}
+.guarantee-body{font-size:14px;font-weight:300;color:var(--mid);line-height:1.7}
+.guarantee-fine{font-family:var(--narrow);font-size:11px;color:var(--light);margin-top:16px;letter-spacing:0.04em}
+
+/* INTEGRATIONS */
+.integrations{padding:120px 48px;background:white;border-top:1px solid var(--rule)}
+.integrations-inner{max-width:1100px;margin:0 auto}
+.int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.int-cat{background:white;padding:36px 28px;transition:background 0.2s}
+.int-cat:hover{background:var(--cream)}
+.int-cat-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.int-cat-title{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:18px}
+.int-list{list-style:none}
+.int-item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.int-item:last-child{border-bottom:none}
+.int-name{font-weight:400;color:var(--ink)}
+.int-badge{font-family:var(--narrow);font-size:9px;letter-spacing:0.06em;text-transform:uppercase;padding:3px 7px}
+.int-badge.built{background:var(--green-pale);color:var(--green)}
+.int-badge.connect{background:#f0f0ec;color:var(--mid)}
+
+/* PRICING */
+.pricing{padding:120px 48px;background:var(--cream);border-top:1px solid var(--rule)}
+.pricing-inner{max-width:1100px;margin:0 auto}
+.pricing-note{font-size:14px;font-weight:300;color:var(--mid);margin-top:16px;line-height:1.6}
+.pricing-note strong{color:var(--ink);font-weight:500}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:56px}
+.tier{background:var(--cream);padding:48px 36px;position:relative}
+.tier.featured{background:var(--ink);color:var(--off)}
+.tier-accent{position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)}
+.tier-label{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:16px}
+.tier.featured .tier-label{color:rgba(255,255,255,0.35)}
+.tier-price{font-family:var(--display);font-size:clamp(48px,5vw,68px);font-weight:900;line-height:1;color:var(--ink);margin-bottom:4px}
+.tier.featured .tier-price{color:#4ade80}
+.tier-period{font-family:var(--narrow);font-size:11px;color:var(--mid);margin-bottom:6px}
+.tier.featured .tier-period{color:rgba(255,255,255,0.3)}
+.tier-delivery{font-family:var(--narrow);font-size:10px;letter-spacing:0.06em;color:var(--light);margin-bottom:32px}
+.tier.featured .tier-delivery{color:rgba(255,255,255,0.2)}
+.tier-divider{height:1px;background:var(--rule);margin-bottom:28px}
+.tier.featured .tier-divider{background:rgba(255,255,255,0.08)}
+.tier-section-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:14px}
+.tier.featured .tier-section-label{color:rgba(255,255,255,0.3)}
+.tier-features{list-style:none;margin-bottom:36px}
+.tier-feat{display:flex;gap:10px;font-size:13px;font-weight:300;color:var(--mid);padding:7px 0;border-bottom:1px solid var(--rule);line-height:1.5}
+.tier.featured .tier-feat{color:rgba(255,255,255,0.5);border-bottom-color:rgba(255,255,255,0.06)}
+.tier-feat::before{content:'✓';font-family:var(--narrow);font-size:10px;color:var(--green);flex-shrink:0;margin-top:2px}
+.tier-btn{display:block;width:100%;padding:14px;text-align:center;font-family:var(--narrow);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;transition:all 0.2s;background:transparent}
+.tier-btn:hover{background:var(--ink);color:var(--off)}
+.tier.featured .tier-btn{background:#4ade80;border-color:#4ade80;color:var(--ink);font-weight:600}
+.tier.featured .tier-btn:hover{background:#22c55e;border-color:#22c55e}
+
+/* ADDONS */
+.addons{margin-top:1px;background:white;border:1px solid var(--rule)}
+.addons-header{padding:28px 36px;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.addons-title{font-family:var(--display);font-size:22px;font-weight:700}
+.addons-sub{font-family:var(--narrow);font-size:11px;letter-spacing:0.06em;color:var(--mid)}
+.addons-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.addon{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);transition:background 0.15s}
+.addon:hover{background:var(--cream)}
+.addon:nth-child(3n){border-right:none}
+.addon-name{font-size:13px;font-weight:500}
+.addon-price{font-family:var(--narrow);font-size:12px;color:var(--green);font-weight:500}
+
+/* RETAINER */
+.retainer{margin-top:1px;background:var(--ink);color:var(--off);padding:48px 48px;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;border:1px solid var(--ink)}
+.retainer-eyebrow{font-family:var(--narrow);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:12px}
+.retainer-title{font-family:var(--display);font-size:18px;font-weight:400;font-style:italic;color:rgba(255,255,255,0.4);margin-bottom:8px}
+.retainer-price{display:flex;align-items:baseline;gap:6px;margin-bottom:12px}
+.retainer-amount{font-family:var(--display);font-size:64px;font-weight:900;color:#4ade80;line-height:1}
+.retainer-period{font-family:var(--narrow);font-size:13px;color:rgba(255,255,255,0.25)}
+.retainer-tagline{font-family:var(--display);font-size:16px;font-style:italic;color:rgba(255,255,255,0.45)}
+.retainer-body{font-size:15px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.75;margin-bottom:24px}
+.retainer-includes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.retainer-include{font-size:13px;font-weight:300;color:rgba(255,255,255,0.35);display:flex;gap:8px}
+.retainer-include::before{content:'✓';color:#4ade80;font-family:var(--narrow);font-size:10px;flex-shrink:0;margin-top:2px}
+.retainer-not{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:16px 20px}
+.retainer-not-label{font-family:var(--narrow);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:6px}
+.retainer-not-body{font-size:13px;font-weight:300;color:rgba(255,255,255,0.3);line-height:1.5}
+
+/* PROCESS */
+.process{padding:120px 48px;background:var(--cream);border-top:1px solid var(--rule)}
+.process-inner{max-width:1100px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.step{background:var(--cream);padding:40px 28px}
+.step-num{font-family:var(--display);font-size:64px;font-weight:900;color:var(--rule);line-height:1;margin-bottom:20px}
+.step-title{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:10px}
+.step-body{font-size:14px;font-weight:300;color:var(--mid);line-height:1.65}
+
+/* PRIVACY */
+.privacy{background:var(--green);color:white;padding:80px 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;border-top:1px solid var(--green)}
+.privacy-title{font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;margin-bottom:20px}
+.privacy-body{font-size:16px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.75}
+.privacy-points{list-style:none}
+.privacy-point{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.12)}
+.privacy-point:last-child{border-bottom:none}
+.privacy-icon{font-family:var(--narrow);font-size:11px;letter-spacing:0.06em;color:rgba(255,255,255,0.35);flex-shrink:0;margin-top:2px;min-width:24px}
+.privacy-point strong{display:block;font-weight:500;margin-bottom:4px;color:white}
+.privacy-point div{font-size:14px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.6}
+
+/* CTA */
+.cta{padding:120px 48px;background:var(--ink);color:var(--off)}
+.cta-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.cta-label{font-family:var(--narrow);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px}
+.cta-title{font-family:var(--display);font-size:clamp(48px,5.5vw,80px);font-weight:900;line-height:1.0;letter-spacing:-0.02em;margin-bottom:24px}
+.cta-title em{font-style:italic;color:#4ade80}
+.cta-body{font-size:16px;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.75;margin-bottom:40px}
+.cta-actions{display:flex;gap:16px;flex-wrap:wrap}
+.cta-right{}
+.cta-offer{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:40px}
+.cta-offer-label{font-family:var(--narrow);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px}
+.cta-offer-item{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px}
+.cta-offer-item:last-child{border-bottom:none}
+.cta-offer-name{font-weight:300;color:rgba(255,255,255,0.5)}
+.cta-offer-value{font-family:var(--narrow);font-size:12px;color:#4ade80;font-weight:500}
+.cta-offer-total{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);display:flex;justify-content:space-between;align-items:baseline}
+.cta-offer-total-label{font-family:var(--narrow);font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.cta-offer-total-value{font-family:var(--display);font-size:28px;font-weight:900;color:white}
+
+footer{padding:32px 48px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:var(--narrow);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--light)}
+.footer-note{font-family:var(--narrow);font-size:11px;color:var(--light);letter-spacing:0.04em}
+
+/* FADE ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+ nav{padding:16px 24px}
+ .nav-links{display:none}
+ .hero{padding:100px 24px 60px}
+ .problem,.solution,.who,.features,.intelligence,.training-section,.guarantees,.integrations,.pricing,.process,.cta{padding:80px 24px}
+ .privacy{padding:60px 24px;grid-template-columns:1fr}
+ .solution-header,.intel-grid,.training-grid,.cta-inner{grid-template-columns:1fr;gap:40px}
+ .problem-grid,.choice-grid,.who-grid,.features-grid,.guarantee-grid,.tiers{grid-template-columns:1fr}
+ .process-steps{grid-template-columns:1fr 1fr}
+ .problem-cost{grid-template-columns:1fr}
+ .retainer{grid-template-columns:1fr;padding:40px 24px}
+ .addons-grid{grid-template-columns:1fr 1fr}
+ .int-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <a href="#" class="nav-logo">DC Marketing &amp; Consulting</a>
+ <div class="nav-links">
+  <a href="#solution">How It Works</a>
+  <a href="#features">Features</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#guarantees">Guarantees</a>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-bg"></div>
+ <div class="hero-inner">
+  <div class="hero-eyebrow fade-up">Personal Operating System</div>
+  <h1 class="hero-title fade-up">Your life.<br>One screen.<br><em>Finally.</em></h1>
+  <blockquote class="hero-quote fade-up">
+   "Think of it like hiring a part-time chief of staff who knows your business, your health, your goals, and your calendar, and briefs you every morning in 60 seconds. Except it costs $7,500 once instead of $50,000 a year."
+  </blockquote>
+  <p class="hero-sub fade-up">HQ is a custom-built personal operating system. Not a template. Not a subscription. A bespoke tool built specifically for your life, deployed to your own domain, and connected to your real data.</p>
+  <div class="hero-actions fade-up">
+   <a href="#contact" class="btn-primary">Book a Discovery Call</a>
+   <a href="#solution" class="btn-ghost">See how it works</a>
+  </div>
+ </div>
+ <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+ <div class="problem-inner">
+  <div class="problem-label">The problem</div>
+  <h2 class="problem-title">You're running your life across<br><span>six different apps.</span><br>None of them talk to each other.</h2>
+  <div class="problem-grid">
+   <div class="problem-card">
+    <div class="problem-num">01 //</div>
+    <div class="problem-card-title">The 20-Minute Morning Tax</div>
+    <p class="problem-card-body">Every morning you open your CRM, then Gmail, then your bank app, then your fitness tracker, then your calendar. Each one tells you a piece of the story. Nobody tells you the whole story. You spend 20 minutes getting oriented and still feel behind.</p>
+   </div>
+   <div class="problem-card">
+    <div class="problem-num">02 //</div>
+    <div class="problem-card-title">The Follow-Up Black Hole</div>
+    <p class="problem-card-body">You have active leads who need a call today. Your CRM knows. But only if you open it, remember to check it, and haven't gotten distracted first. Most people lose thousands in deals not because they forgot, but because their system failed them.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+ <div class="solution-inner">
+  <div class="solution-header">
+   <div>
+    <div class="solution-label">The solution</div>
+    <h2 class="solution-title">One screen.<br>Everything<br><em>connected.</em></h2>
+   </div>
+   <div>
+    <p class="solution-body">HQ pulls everything that matters onto a single home screen: your pipeline, your bank balance, your calendar, your recovery score, your training plan, your habits. <strong>Every morning you open one thing and know exactly what to do.</strong> No switching. No aggregating. No mental overhead.</p>
+    <p class="solution-body" style="margin-top:16px">Because everything is connected, insights emerge that weren't possible before. Low recovery with a packed calendar? Lighter workout. Empty pipeline with high energy? Perfect day for outreach. The more you use it, the smarter it gets.</p>
+   </div>
+  </div>
+</section>
+
+<!-- AI INTELLIGENCE - NEW SECTION -->
+<section class="intelligence" id="intelligence">
+ <div class="intelligence-inner">
+  <div class="solution-label" style="color:rgba(255,255,255,0.35)">The AI chief of staff</div>
+  <h2 style="font-family:var(--display);font-size:clamp(40px,5vw,68px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;max-width:700px">It knows everything.<br><em style="color:#4ade80">It briefs you every morning.</em></h2>
+  <div class="intel-grid">
+   <div class="intel-left">
+    <div class="intel-briefing">
+     <div class="intel-briefing-label">Morning Briefing // Today</div>
+     <div class="intel-briefing-date">Tuesday, June 17 · 6:41 AM</div>
+     <div class="intel-section">
+      <div class="intel-section-label">Today's Focus</div>
+      <div class="intel-section-text"><strong>Call your top prospect today.</strong> The proposal has been out 9 days with no response. Deal goes cold if you don't follow up before Thursday.</div>
+     </div>
+     <div class="intel-section">
+      <div class="intel-section-label">Training</div>
+      <div class="intel-section-text">Tuesday: Strength this morning, swim tonight. HRV is 78 (above your 7-day average of 71). <strong>Green light for a hard session.</strong> You slept 7.1 hours.</div>
+     </div>
+     <div class="intel-section">
+      <div class="intel-section-label">Business</div>
+      <div class="intel-section-text">3 active proposals open. Your second-largest client last contacted 6 days ago. <strong>Follow up this week.</strong></div>
+     </div>
+     <div class="intel-section">
+      <div class="intel-section-label">Watch Out For</div>
+      <div class="intel-section-text">You have 4 meetings tomorrow and a long run Saturday. <strong>Protect your energy today.</strong> Don't burn out before the weekend.</div>
+     </div>
+    </div>
+    <p style="font-size:12px;font-weight:300;color:rgba(255,255,255,0.25);font-family:var(--narrow);letter-spacing:0.04em">Generated from real data: your clients, your workouts, your sleep, your calendar.</p>
+   </div>
+   <div class="intel-right">
+    <h3 class="intel-right-title">The AI knows your entire life.<br><em style="font-style:italic">Not just one part of it.</em></h3>
+    <p class="intel-right-body">Most AI tools know one thing. Your email assistant doesn't know your HRV. Your fitness app doesn't know your pipeline. HQ's AI reads everything: business, health, finances, goals. It synthesizes it into one coherent picture every morning.</p>
+    <ul class="intel-points">
+     <li class="intel-point">Briefs you every morning with specific client names, real numbers, and direct recommendations. Never generic advice.</li>
+     <li class="intel-point">Adjusts workout suggestions based on last night's sleep and HRV. It knows when to push and when to back off.</li>
+     <li class="intel-point">Surfaces overdue follow-ups by name before deals go cold</li>
+     <li class="intel-point">Voice commands: say "I just finished a 4-mile run" and it logs the session, no tapping required</li>
+     <li class="intel-point">Adapts training plans as your fitness improves. Periodization-aware and race-date-aware.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="who" id="who">
+ <div class="who-inner">
+  <div class="who-header">
+   <div class="solution-label">Who it's for</div>
+   <h2 style="font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;max-width:600px">Built for people running<br>more than one thing.</h2>
+  </div>
+  <div class="who-grid">
+   <div class="who-card">
+    <div class="who-icon">Profile 01</div>
+    <div class="who-name">The Real Estate Agent</div>
+    <p class="who-body">Doing $5M–$20M in volume. Managing 20+ active leads, juggling showings, offers, and closings. One missed follow-up costs $10,000.</p>
+    <div class="who-pains">
+     <div class="who-pain-label">What HQ solves</div>
+     <div class="who-pain">AI surfaces hottest leads every morning by name</div>
+     <div class="who-pain">Commission goal tracker vs actual income</div>
+     <div class="who-pain">Listings tracker with days on market</div>
+     <div class="who-pain">Voice-add leads while driving between showings</div>
+    </div>
+   </div>
+   <div class="who-card">
+    <div class="who-icon">Profile 02</div>
+    <div class="who-name">The Solopreneur</div>
+    <p class="who-body">Running a consulting, coaching, or services business solo. Wearing every hat. Losing things in the chaos between clients, projects, and admin.</p>
+    <div class="who-pains">
+     <div class="who-pain-label">What HQ solves</div>
+     <div class="who-pain">Every client, project, and proposal in one view</div>
+     <div class="who-pain">Bank connected: revenue vs monthly goal in real time</div>
+     <div class="who-pain">AI that writes your morning brief every day</div>
+     <div class="who-pain">Weekly review system that actually makes you reflect</div>
+    </div>
+   </div>
+   <div class="who-card">
+    <div class="who-icon">Profile 03</div>
+    <div class="who-name">The High Performer</div>
+    <p class="who-body">Building a business and training seriously at the same time. Triathlete, competitive athlete, or anyone optimizing both performance and output simultaneously.</p>
+    <div class="who-pains">
+     <div class="who-pain-label">What HQ solves</div>
+     <div class="who-pain">Apple Watch syncs automatically: sleep, HRV, workouts</div>
+     <div class="who-pain">Periodization-aware training plans that adapt over time</div>
+     <div class="who-pain">Readiness score informs workout intensity daily</div>
+     <div class="who-pain">Race countdowns and documentary / content hub</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+ <div class="features-inner">
+  <div class="solution-label">What's inside</div>
+  <h2 style="font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;max-width:600px">Every section built<br>for how you actually live.</h2>
+  <div class="features-grid">
+   <div class="feat-card">
+    <div class="feat-num">01</div>
+    <div class="feat-title">Home Command Center</div>
+    <p class="feat-body">One screen. Every panel custom to your priorities. Race countdown, finance pulse, habit rings, key tasks, and calendar, all visible at once without scrolling.</p>
+    <span class="feat-tag">Always on</span>
+   </div>
+   <div class="feat-card">
+    <div class="feat-num">02</div>
+    <div class="feat-title">AI Morning Briefing</div>
+    <p class="feat-body">Generated fresh every morning from your real data. Specific client names, real numbers, direct recommendations. Never generic. Knows your business and your body.</p>
+    <span class="feat-tag">AI-powered</span>
+   </div>
+   <div class="feat-card">
+    <div class="feat-num">03</div>
+    <div class="feat-title">People / CRM</div>
+    <p class="feat-body">Every lead, client, and contact with full history, next follow-up date, open proposals, and an AI Brief button that summarizes the relationship in one click.</p>
+    <span class="feat-tag">Core</span>
+   </div>
+   <div class="feat-card">
+    <div class="feat-num">04</div>
+    <div class="feat-title">Smart Checklist</div>
+    <p class="feat-body">Named lists for every area of life. TODAY tab shows only what matters right now. Voice capture from anywhere. Tasks disappear when done. They never pile up.</p>
+    <span class="feat-tag">Always on</span>
+   </div>
+   <div class="feat-card">
+    <div class="feat-num">05</div>
+    <div class="feat-title">Google Calendar Sync</div>
+    <p class="feat-body">Your calendar connected permanently. Tasks can be scheduled to open calendar slots automatically. Never double-book. Always know what's coming.</p>
+    <span class="feat-tag">Connected</span>
+   </div>
+   <div class="feat-card">
+    <div class="feat-num">06</div>
+    <div class="feat-title">Financial Dashboard</div>
+    <p class="feat-body">Real bank data via Plaid (the same system Venmo uses). Balance, income trend, spending, and your monthly goal all visible without opening your bank app.</p>
+    <span class="feat-tag">Connected</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+<!-- GUARANTEES - NEW -->
+<section class="guarantees" id="guarantees">
+ <div class="guarantees-inner">
+  <div class="solution-label">Our guarantees</div>
+  <h2 style="font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;max-width:600px;margin-bottom:16px">We stand behind<br><em style="font-style:italic;color:var(--green)">every build.</em></h2>
+  <p style="font-size:16px;font-weight:300;color:var(--mid);max-width:560px;line-height:1.75">Most custom software developers make you pray it works. We guarantee it does.</p>
+  <div class="guarantee-grid">
+   <div class="guarantee-card">
+    <div class="guarantee-num">01 // Delivery Guarantee</div>
+    <div class="guarantee-title">Live in 7 business days or your final payment is waived.</div>
+    <p class="guarantee-body">From the moment your first payment clears, your dashboard goes live within 7 business days. We've done it. We'll do it again. If we miss the deadline for any reason on our end, you don't pay the second half.</p>
+    
+   </div>
+   <div class="guarantee-card">
+    <div class="guarantee-num">02 // Satisfaction Guarantee</div>
+    <div class="guarantee-title">Anything not working in 30 days fixed same week, free.</div>
+    <p class="guarantee-body">If any feature doesn't work as we discussed, any integration breaks, or anything behaves unexpectedly in the first 30 days, we fix it within the week at no charge. No arguments, no invoices, no delays.</p>
+    
+   </div>
+   <div class="guarantee-card">
+    <div class="guarantee-num">03 // Onboarding Guarantee</div>
+    <div class="guarantee-title">We don't close the project until you've used it for 7 days.</div>
+    <p class="guarantee-body">The project isn't complete when we hand you the keys. It's complete when you've used it for 7 consecutive days and told us it's working for your life. We stay engaged through that window. No ghosting after delivery.</p>
+    
+   </div>
+   <div class="guarantee-card">
+    <div class="guarantee-num">04 // Value Guarantee</div>
+    <div class="guarantee-title">If you don't feel more organized and in control within 60 days we rebuild any section for free.</div>
+    <p class="guarantee-body">If after 60 days of daily use you feel like any section of your HQ isn't pulling its weight, we redesign and rebuild it at no charge. We're building something you'll use every day for years. It has to be right.</p>
+    
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+ <div class="pricing-inner">
+  <div class="solution-label">Pricing</div>
+  <h2 style="font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em">One price. Yours forever.</h2>
+  <p class="pricing-note">No monthly SaaS fees. No per-seat pricing. No vendor lock-in. You pay once for the build, own the dashboard permanently, and keep the optional retainer only if you want ongoing support. <strong>50% upfront, 50% on delivery.</strong></p>
+  <p class="pricing-note" style="margin-top:12px">Every build is designed from scratch on your discovery call. Sections can be swapped and customized within your tier at no extra charge. Add-ons are available on any tier. Professional includes any two built in.</p>
+
+  <div class="tiers">
+   <div class="tier">
+    <div class="tier-accent"></div>
+    <div class="tier-label">Essential</div>
+    <div class="tier-price">$5,000</div>
+    <div class="tier-period">one-time build fee</div>
+    <div class="tier-delivery">Delivered in 5–7 business days</div>
+    <div class="tier-divider"></div>
+    <div class="tier-section-label">Includes</div>
+    <ul class="tier-features">
+     <li class="tier-feat">Home command center, fully custom panels</li>
+     <li class="tier-feat">Checklist, habits, journal, weekly review</li>
+     <li class="tier-feat">People / CRM with AI briefing</li>
+     <li class="tier-feat">Google Calendar connection</li>
+     <li class="tier-feat">Bank connection via Plaid</li>
+     <li class="tier-feat">Daily AI briefing</li>
+     <li class="tier-feat">Voice commands</li>
+     <li class="tier-feat">Mobile optimized</li>
+     <li class="tier-feat">Deployed to your domain</li>
+     <li class="tier-feat">30-day maintenance included</li>
+     <li class="tier-feat">Add-ons available at standard pricing</li>
+    </ul>
+    <a href="#contact" class="tier-btn">Get Started</a>
+   </div>
+
+   <div class="tier featured">
+    <div class="tier-accent"></div>
+    <div class="tier-label">Professional · Most Popular</div>
+    <div class="tier-price">$7,500</div>
+    <div class="tier-period">one-time build fee</div>
+    <div class="tier-delivery">Delivered in 7–10 business days</div>
+    <div class="tier-divider"></div>
+    <div class="tier-section-label">Everything in Essential, plus</div>
+    <ul class="tier-features">
+     <li class="tier-feat">Full training and health integration (Apple Watch)</li>
+     <li class="tier-feat">Periodization-aware AI training plans</li>
+     <li class="tier-feat">Projects, proposals, and pipeline tracking</li>
+     <li class="tier-feat">Live workout tracker with set-by-set logging</li>
+     <li class="tier-feat">Weekly training schedule with AM/PM sessions</li>
+     <li class="tier-feat">Any two add-ons of your choice included. Choose from Health and Training Suite, Follow Up Boss, Whoop, Strava, and more.</li>
+     <li class="tier-feat">60-day maintenance included</li>
+     <li class="tier-feat">Setup call + 30-day check-in call</li>
+    </ul>
+    <a href="#contact" class="tier-btn">Get Started</a>
+   </div>
+
+   <div class="tier">
+    <div class="tier-accent"></div>
+    <div class="tier-label">Elite</div>
+    <div class="tier-price">Custom</div>
+    <div class="tier-period">contact for pricing</div>
+    <div class="tier-delivery">Timeline discussed on discovery call</div>
+    <div class="tier-divider"></div>
+    <div class="tier-section-label">Everything in Professional, plus</div>
+    <ul class="tier-features">
+     <li class="tier-feat">Completely custom sections for your specific life</li>
+     <li class="tier-feat">Ironman / race documentary and content hub</li>
+     <li class="tier-feat">Advanced health coaching: HRV, load monitoring</li>
+     <li class="tier-feat">Full nutrition and recovery protocol system</li>
+     <li class="tier-feat">All integration add-ons included</li>
+     <li class="tier-feat">6 months maintenance included</li>
+     <li class="tier-feat">Monthly strategy calls for 3 months</li>
+     <li class="tier-feat">Full codebase handoff</li>
+    </ul>
+    <a href="#contact" class="tier-btn">Let's Talk</a>
+   </div>
+  </div>
+
+  <div class="addons">
+   <div class="addons-header">
+    <div>
+     <div class="addons-title">Integration Add-Ons</div>
+     <p style="font-size:13px;font-weight:300;color:var(--mid);margin-top:4px">Available on any tier. Essential clients add them at listed price. Professional includes any two of your choice.</p>
+    </div>
+    <div class="addons-sub">Optional · à la carte</div>
+   </div>
+   <div class="addons-grid">
+    <div class="addon"><span class="addon-name">Health and Training Suite</span><span class="addon-price">+$1,500</span></div>
+    <div class="addon"><span class="addon-name">Follow Up Boss</span><span class="addon-price">+$500</span></div>
+    <div class="addon"><span class="addon-name">Whoop</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">Strava</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">Garmin Connect</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">Oura Ring</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">QuickBooks</span><span class="addon-price">+$500</span></div>
+    <div class="addon"><span class="addon-name">Stripe</span><span class="addon-price">+$400</span></div>
+    <div class="addon"><span class="addon-name">HubSpot / Pipedrive</span><span class="addon-price">+$500</span></div>
+    <div class="addon"><span class="addon-name">Gmail digest</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">Slack notifications</span><span class="addon-price">+$300</span></div>
+    <div class="addon"><span class="addon-name">SMS task capture</span><span class="addon-price">+$400</span></div>
+    <div class="addon"><span class="addon-name">Custom integration</span><span class="addon-price">+$500–1,000</span></div>
+   </div>
+  </div>
+
+  <div class="retainer">
+   <div class="retainer-left">
+    <div class="retainer-eyebrow">Optional · cancellable anytime</div>
+    <div class="retainer-title">Monthly Retainer</div>
+    <div class="retainer-price">
+     <span class="retainer-amount">$400</span>
+     <span class="retainer-period">/month</span>
+    </div>
+    <div class="retainer-tagline">"Most clients keep it."</div>
+   </div>
+   <div class="retainer-right">
+    <p class="retainer-body">Things break and APIs change. The retainer means it gets handled without you thinking about it.</p>
+    <div class="retainer-includes">
+     <div class="retainer-include">Bug fixes handled immediately</div>
+     <div class="retainer-include">Integration updates as APIs change</div>
+     <div class="retainer-include">Performance improvements</div>
+     <div class="retainer-include">Priority support, same-day response</div>
+    </div>
+    <div class="retainer-not">
+     <div class="retainer-not-label">Not included in retainer</div>
+     <p class="retainer-not-body">Significant new sections or features are scoped separately, typically $200–600. The retainer keeps what's built running great. New builds are a separate conversation.</p>
+    </div>
+   </div>
+  </div>
+
+  <p style="text-align:center;margin-top:24px;font-family:var(--narrow);font-size:12px;color:var(--mid);letter-spacing:0.04em">50% upfront, 50% on delivery. Enterprise pricing available on request.</p>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+ <div class="process-inner">
+  <div class="solution-label">How it works</div>
+  <h2 style="font-family:var(--display);font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin-bottom:16px">Built in days,<br>not months.</h2>
+  <p style="font-size:16px;font-weight:300;color:var(--mid);max-width:500px;line-height:1.7">Most clients have a working dashboard within 10 days of their first call.</p>
+  <div class="process-steps">
+   <div class="step">
+    <div class="step-num">01</div>
+    <div class="step-title">Discovery Call</div>
+    <p class="step-body">60 minutes. We map your business, tools, and goals, and design your exact dashboard from scratch.</p>
+   </div>
+   <div class="step">
+    <div class="step-num">02</div>
+    <div class="step-title">Build</div>
+    <p class="step-body">We build your custom HQ in 5 to 10 days. You see it before it's final and can request changes.</p>
+   </div>
+   <div class="step">
+    <div class="step-num">03</div>
+    <div class="step-title">Setup Call</div>
+    <p class="step-body">One-hour screen share. You connect your accounts: Google, bank, Apple Watch, whatever you use. You control your credentials the entire time. We never see them.</p>
+   </div>
+   <div class="step">
+    <div class="step-num">04</div>
+    <div class="step-title">Live on Your Domain</div>
+    <p class="step-body">Your HQ goes live at your URL. Keys handed over. Yours to keep forever.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PRIVACY -->
+<div class="privacy">
+ <div>
+  <h2 class="privacy-title">Your data.<br>Your domain.<br>Your keys.</h2>
+  <p class="privacy-body">This isn't a SaaS platform where your data lives on our servers. Your HQ is a private application deployed to your own domain, running on your own database. We build it, hand you the keys, and retain developer access only for maintenance, which you can revoke anytime.</p>
+ </div>
+ <ul class="privacy-points">
+  <li class="privacy-point"><span class="privacy-icon">01</span><div><strong>We never see your bank credentials.</strong> Bank connections go through Plaid (the same system Venmo and Cash App use). Your login never touches our systems.</div></li>
+  <li class="privacy-point"><span class="privacy-icon">02</span><div><strong>Your data lives in your own database.</strong> We set up a private database in your name. Developer access retained for maintenance only, revocable by you anytime.</div></li>
+  <li class="privacy-point"><span class="privacy-icon">03</span><div><strong>You own the code.</strong> Full codebase handoff on Elite tier. Your HQ, your property. No vendor lock-in, ever.</div></li>
+  <li class="privacy-point"><span class="privacy-icon">04</span><div><strong>All connections revocable instantly.</strong> Google, Plaid, Apple Watch, every connection can be disconnected by you at any time from inside the app.</div></li>
+ </ul>
+</div>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+ <div class="cta-inner">
+  <div>
+   <div class="cta-label">Ready to build yours</div>
+   <h2 class="cta-title">Stop managing<br>your life in<br><em>six tabs.</em></h2>
+   <p class="cta-body">Start with a free 30-minute call. We map out your dashboard and see if it's the right fit.</p>
+   <div class="cta-actions">
+    <a href="mailto:daniel@dcmarketingconsulting.com" class="btn-primary">Book a Discovery Call</a>
+    <a href="mailto:daniel@dcmarketingconsulting.com" class="btn-ghost" style="color:rgba(255,255,255,0.4)">Email Daniel directly</a>
+   </div>
+  </div>
+  <div class="cta-right">
+   <div class="cta-offer">
+    <div class="cta-offer-label">What you're getting: Professional tier</div>
+    <div class="cta-offer-item"><span class="cta-offer-name">Custom dashboard build</span><span class="cta-offer-value">$7,500</span></div>
+    <div class="cta-offer-item"><span class="cta-offer-name">60-day maintenance (normally $800)</span><span class="cta-offer-value">Included</span></div>
+    <div class="cta-offer-item"><span class="cta-offer-name">Setup + check-in calls (2 hours)</span><span class="cta-offer-value">Included</span></div>
+    <div class="cta-offer-item"><span class="cta-offer-name">Any two add-ons of your choice (normally $600–$3,000)</span><span class="cta-offer-value">Included</span></div>
+    <div class="cta-offer-item"><span class="cta-offer-name">7-day delivery guarantee</span><span class="cta-offer-value">Guaranteed</span></div>
+    <div class="cta-offer-item"><span class="cta-offer-name">30-day fix-anything guarantee</span><span class="cta-offer-value">Guaranteed</span></div>
+    <div class="cta-offer-total">
+     <span class="cta-offer-total-label">Total value</span>
+     <span class="cta-offer-total-value">$9,000+ in value. Yours for $7,500.</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <span class="footer-logo">DC Marketing &amp; Consulting LLC · Clinton, MS</span>
+ <span class="footer-note">HQ Personal Operating System. Custom Dashboard Development.</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+ entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') })
+},{threshold:0.15})
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el))
+</script>
+</body>
+</html>
